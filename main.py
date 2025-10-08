@@ -33,4 +33,19 @@ def add_product(product: product):
     return product
 
 
+@app.put("/product")
+def update_product(id: int, product: product):
+    for i in range(len(products)):
+        if products[i].id == id:
+            products[i] = product
+            return "added successfully"
+    return "error"
 
+@app.delete("/product")
+def delete_product(id: int):
+    for i in range(len(products)):
+        if products[i].id == id:
+            del products[i]
+            return "deleted successfully"
+            
+    return "not found"
