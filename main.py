@@ -1,10 +1,16 @@
 from fastapi import FastAPI, Depends
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from models import product
 from database import SessionLocal, engine, get_db
 import database_models
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+)
 
 # Create all tables
 database_models.Base.metadata.create_all(bind=engine)
